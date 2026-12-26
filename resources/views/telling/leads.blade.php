@@ -1,0 +1,2 @@
+{{-- How long before: several can be picked. $leads: which are --}}
+<div class="cal-leads" role="group" aria-label="{{ __('calendar::tell.remind') }}">@foreach (\Forumwright\Calendar\Telling\Reminders::LEADS as $lead)<label class="cal-before"><input type="checkbox" name="leads[]" value="{{ $lead }}" @checked(in_array($lead, $leads, true))><x-fw::icon name="check" size="15" /><span>{{ __('calendar::tell.leads.'.$lead) }}</span></label>@endforeach</div>

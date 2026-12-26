@@ -1,0 +1,105 @@
+<?php
+
+// What the calendar tells people: in the bell, by email and as a push. In the settings each of the kinds has a row.
+return [
+    'kinds' => [
+        'reminder' => ['Reminders of events', 'Before something you’re going to.'],
+        'changed' => ['Changes to events', 'It’s moved, canceled, or back on. Or its hosts wrote to everybody who’s going.'],
+        'place' => ['A place for you', 'You moved up from the waiting list, or the hosts took you off the list.'],
+        'asked' => ['Invitations to events', 'A host put you on the list and wants to know whether you come.'],
+        'new' => ['New events', 'In your groups, and everywhere once you ask for it on the calendar.'],
+        'hosts' => ['Events you run', 'Somebody signed up, can’t come, or says thank you. And what the team says to an event you suggested.'],
+    ],
+
+    // When somebody is reminded
+    'remind' => 'Remind me of events',
+    'remind_help' => 'Before something you’re going to. It comes on time, also when your other emails come once a week. For one event you can choose something else on its page.',
+    'leads' => ['10080' => 'A week before', '1440' => 'A day before', '180' => '3 hours before', '60' => 'An hour before', '10' => '10 minutes before'],
+    'lead_in' => ['10080' => 'a week', '1440' => 'a day', '180' => '3 hours', '60' => 'an hour', '10' => '10 minutes'],
+    'ten' => 'Ten minutes before, it’s only on the site and a push to your devices: an email would come too late.',
+    'whole' => 'For something that takes the whole day it’s a week or a day before.',
+    'will' => 'We’ll remind you :when before.',
+    'will_many' => 'We’ll remind you :when.',
+    'each_before' => ' before',
+    'wont' => 'You won’t be reminded.',
+    'change' => 'Change',
+    'save_one' => 'Save for this event',
+    'usual' => 'As for all others',
+    'for_all' => 'Change it for all events',
+    'save' => 'Save',
+    'saved' => 'Your reminders are saved.',
+
+    // New events
+    'hear' => 'Tell me about new events',
+    'hear_help' => 'In the bell. Your groups’ events are there without this, too.',
+    'hear_on' => 'You’ll hear about new events in the bell. Press it again to stop.',
+    'hear_off' => 'You won’t hear about new events anymore.',
+
+    // From the hosts, and to them
+    'write' => 'Write to everyone',
+    'write_title' => 'Write to everyone who’s going',
+    'write_help' => 'It reaches them in the bell, by email or as a push, as they’ve chosen.',
+    'write_words' => 'What should they know?',
+    'write_do' => '{1} Send it to one person|[2,*] Send it to :count people',
+    'write_enough' => 'That’s enough for one day. For more, use the discussion.',
+    'written' => 'It’s on its way.',
+    'thank' => 'Thank :names',
+    'thank_some' => 'Thank the hosts',
+    'thanked' => 'You said thank you.',
+
+    'at' => ':day at :time',
+    'link_there' => 'Online. You’ll find the link on the event’s page.',
+    'address_there' => 'You’ll find the address on the event’s page.',
+
+    'reminder' => [
+        'soon' => ':when: :title',
+        'now' => 'On right now: :title',
+        'was' => 'It’s over: :title',
+        'people' => '{2} There are two of you.|[3,*] You’re one of :count people.',
+        'cant' => 'Can’t make it after all? Say so on its page.',
+        'cant_place' => 'Can’t make it after all? Say so on its page, and somebody else gets your place.',
+    ],
+    'changed' => [
+        'moved' => ':title is at another time now: :when.',
+        'place' => 'The place for :title is now :where.',
+        'place_hidden' => 'There’s news about where :title is. You’ll find the address on its page.',
+        'place_link' => ':title takes place online. You’ll find the link on its page.',
+        'place_online' => ':title takes place online. The link comes later.',
+        'place_later' => 'The place for :title isn’t settled anymore. The new one comes later.',
+        'canceled' => ':title on :day is canceled.',
+        'back' => ':title is back on: :when.',
+        'gone' => ':title isn’t on :day anymore.',
+        'gone_help' => 'You had signed up for a date that isn’t there now. Its page shows the others.',
+        'why' => '“:why”',
+        'still_going' => 'You’re still on the list. If that doesn’t suit you anymore, say so on its page.',
+        'still_canceled' => 'If it’s brought back, you’re still on the list, and you’ll hear about it.',
+        'wrote' => ':name wrote about :title: “:words”',
+        'wrote_subject' => 'About :title, from its hosts',
+    ],
+    'place' => [
+        'up' => 'A place opened up, and you’re in: :title. :when.',
+        'up_subject' => 'You’re in: :title',
+        'up_help' => 'Can’t make it after all? Say so on its page, and the next one moves up.',
+        'off' => 'The hosts took you off the list for :title.',
+        'off_subject' => 'You’re off the list for :title',
+        'off_help' => 'Only they can add you again.',
+    ],
+    'asked' => [
+        'first' => ':name put you on the list for :title. Are you coming? :when.',
+        'again' => 'Are you coming to :title? :when. The hosts are still waiting for your answer.',
+        'subject' => 'Are you coming to :title?',
+        'button' => 'Answer',
+    ],
+    'fresh' => [
+        'line' => 'New on the calendar: :title. :when.',
+        'group' => 'New in :group: :title. :when.',
+    ],
+    'hosts' => [
+        'signed' => '{1} :names signed up for :title on :day.|[2,*] :names signed up for :title on :day.',
+        'left' => '{1} :names can’t come to :title on :day.|[2,*] :names can’t come to :title on :day.',
+        'listed' => '{1} :names is on the waiting list for :title on :day.|[2,*] :names are on the waiting list for :title on :day.',
+        'thanks' => '{1} :names says thank you for :title on :day.|[2,*] :names say thank you for :title on :day.',
+        'yes' => 'Your event is on the calendar: :title.',
+        'no' => 'The team sent your event back: :title.',
+    ],
+];

@@ -1,0 +1,3 @@
+{{-- Only where the page can't know the reader's own time: the browser does, and says it beside ours, with the day when that's another one.
+     $tip: there's no room, so it's said when somebody points at it, and to screen readers. $brief: only when it begins. --}}
+@if (! $reader->own && ! $o->isWhole())<small class="cal-yours" @if ($tip ?? false) data-cal-tip @endif @if ($brief ?? false) data-cal-brief @endif data-cal-yours="{{ $o->start }},{{ $o->end }}" data-cal-zone="{{ $reader->zone }}" data-cal-say="{{ __('calendar::messages.yours') }}" data-cal-span="{{ __('calendar::messages.from_to') }}" hidden></small>@endif

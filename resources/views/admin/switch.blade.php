@@ -1,0 +1,1 @@
+<div class="cala-set"><span><b id="cala-{{ $key }}">{{ $name }}</b>@if ($says !== '')<small>{{ $says }}</small>@endif</span><button type="button" class="cala-sw" role="switch" aria-checked="{{ $on ? 'true' : 'false' }}" aria-labelledby="cala-{{ $key }}" wire:click="$toggle('set.{{ $key }}')"><i></i></button></div>

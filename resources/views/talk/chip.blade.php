@@ -1,0 +1,2 @@
+{{-- In a list of discussions, where the calendar's own styles aren't loaded. $when, $color --}}
+<span style="display:inline-flex;align-items:center;gap:5px;margin-inline-end:8px;padding:2px 10px;border-radius:9px;background:color-mix(in srgb, {{ $color }} 18%, var(--fw-surface));color:var(--fw-text);font-size:13.5px;font-weight:700;line-height:1.5;vertical-align:3px;white-space:nowrap"><x-fw::icon name="calendar" size="14" />{{ $when }}</span>

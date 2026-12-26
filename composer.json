@@ -1,0 +1,45 @@
+{
+    "name": "forumwright/calendar",
+    "description": "Events for your community, for everybody or for one group. Everyone sees them in their own time.",
+    "type": "forumwright-extension",
+    "license": "MIT",
+    "authors": [{ "name": "Forumwright" }],
+    "require": {
+        "php": "^8.3",
+        "forumwright/core": "^0.1.1"
+    },
+    "homepage": "https://forumwright.com",
+    "support": {
+        "issues": "https://community.forumwright.com/t/bugs",
+        "forum": "https://community.forumwright.com/",
+        "source": "https://github.com/forumwright/calendar"
+    },
+    "autoload": {
+        "psr-4": { "Forumwright\\Calendar\\": "src/" }
+    },
+    "extra": {
+        "forumwright": {
+            "name": "Calendar",
+            "icon": "calendar",
+            "color": "#0a746c",
+            "kind": "community",
+            "adds": [
+                "An event from one sentence, or by pulling over a free time in the week",
+                "Month, week, day, list and year, for each person in their own time",
+                "Going, Maybe or Can’t go, with a limit, guests, and a waiting list that moves up by itself",
+                "Events that repeat. A single date can be moved or canceled, and what’s canceled can come back",
+                "Events for one group, with a tab of their own there",
+                "Reminders in the bell and by email, and a discussion for each event",
+                "Apple, Google and Outlook calendars can follow along",
+                "Four permissions: add events, suggest them, change everybody’s, and set up the calendar"
+            ],
+            "data": [
+                "We keep the events people run, what they answer and for how many, when they want to be reminded, whom they thanked, and the secret address of their own calendar.",
+                "Members can download what’s theirs, except for that address. When an account is erased, all of it goes. Its events stay with their other hosts.",
+                "Nothing is sent to other sites. The buttons for Google and Outlook lead there when somebody presses them."
+            ]
+        }
+    },
+    "minimum-stability": "alpha",
+    "prefer-stable": true
+}

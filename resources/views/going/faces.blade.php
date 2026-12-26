@@ -1,0 +1,2 @@
+{{-- A row of small pictures, and how many more. $people, $going, $size --}}
+@if ($people !== [])<span class="cal-faces" aria-hidden="true">@foreach ($people as $p)<x-fw::avatar :member="$p->user" :size="$size ?? 28" alt="" />@endforeach @if ($going > count($people))<span class="cal-faces-more" style="block-size: {{ $size ?? 28 }}px">+{{ $words->number($going - count($people)) }}</span>@endif</span>@endif

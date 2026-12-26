@@ -1,0 +1,2 @@
+<div class="cal-all"><div class="cal-all-top"><h2 class="cal-h2" id="cal-dialog-title" tabindex="-1">{{ $words->long($spot->day) }}</h2><button type="button" class="cal-round" data-cal-close aria-label="{{ __('calendar::messages.close') }}"><x-fw::icon name="close" size="20" /></button></div>
+    <div class="cal-all-in">@foreach ($dates as $o)@include('calendar::parts.line')@endforeach</div></div>

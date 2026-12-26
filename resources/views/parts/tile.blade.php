@@ -1,0 +1,3 @@
+{{-- A date you could tear off. The words beside it say the same, so it's only for the eye. The month and the weekday are drawn by the style.
+     $occurs: the date it's for. Where only the browser knows the reader's time, it puts their day there. --}}
+<span @class(['cal-tile', 'is-big' => $big ?? false]) aria-hidden="true" @if (($occurs ?? null) !== null && ! $reader->own && ! $occurs->isWhole()) data-cal-at="{{ $occurs->start }}" data-cal-zone="{{ $reader->zone }}" @endif><i data-w="{{ $words->day($day, 'MMM') }}"></i><b>{{ $words->day($day, 'd') }}</b><u data-w="{{ $words->day($day, 'EEE') }}"></u></span>
