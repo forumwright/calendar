@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- What your team says yes to is what it has read.
+- Before it says yes, your team sees all of an event: also its link, its exact address, and what's different on other dates.
+- “Waiting for your yes” in the admin leads to the event's page, so nobody has to decide by a title alone.
+- An event's list of dates says which one has another title, or is at another place.
+
 ## 0.1.0
 
 The first version. It needs Forumwright 0.1.1-beta or newer.

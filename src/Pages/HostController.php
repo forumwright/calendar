@@ -6,6 +6,7 @@ use Forumwright\Calendar\Calendar;
 use Forumwright\Calendar\Event;
 use Forumwright\Calendar\Look\Spot;
 use Forumwright\Calendar\Making\Pictures;
+use Forumwright\Calendar\Making\Unread;
 use Forumwright\Calendar\Making\Waiting;
 use Forumwright\Calendar\May;
 use Forumwright\Calendar\Planning;
@@ -50,14 +51,12 @@ final class HostController
         if ($on === null || $event->draft) {
             return redirect($event->url());
         }
-        $was = Waiting::reads($event);
-        try {
-            $planning->cancel($event, $on, Scope::from($said['scope'] ?? 'all'), trim((string) ($said['why'] ?? '')), $request->user()?->id);
+        $me = $request->user();
+        try { // the reason is read by everybody, too
+            $waiting->changing($event, $me, $this->mark($request), fn () => $planning->cancel($event, $on, Scope::from($said['scope'] ?? 'all'), trim((string) ($said['why'] ?? '')), $me->id));
         } catch (InvalidArgumentException) {
             return redirect($event->url()); // another host was faster, and this date is gone
         }
-
-        $waiting->look($event->refresh(), $was, $request->user()); // the reason is read by everybody, too
 
         return redirect($event->url($on))->with('status', __('calendar::make.is_canceled'));
     }
@@ -90,7 +89,13 @@ final class HostController
         abort_unless($may->add($request->user(), $event->group), 403);
         abort_unless($event->draft, 409);
 
-        return redirect($event->url())->with('status', $waiting->publish($event, $request->user()));
+        try {
+            $said = $waiting->publish($event, $request->user(), $this->mark($request));
+        } catch (Unread) {
+            $said = __('calendar::make.unread');
+        }
+
+        return redirect($event->url())->with('status', $said);
     }
 
     /** Not this one, or not like this: it goes back to whoever suggested it. */
@@ -99,9 +104,9 @@ final class HostController
         $event = $this->find($request, $may, $event);
         abort_unless($may->manages($request->user()), 403);
         abort_if($event->asked_at === null, 409);
-        $waiting->refuse($event, (string) ($request->validate(['why' => ['nullable', 'string', 'max:500']])['why'] ?? ''), $request->user());
+        $sent = $waiting->refuse($event, (string) ($request->validate(['why' => ['nullable', 'string', 'max:500']])['why'] ?? ''), $request->user());
 
-        return redirect(route('calendar.index'))->with('status', __('calendar::make.is_refused'));
+        return $sent ? redirect(route('calendar.index'))->with('status', __('calendar::make.is_refused')) : redirect($event->url());
     }
 
     /** The team has looked at what somebody changed since its yes. */
@@ -109,7 +114,11 @@ final class HostController
     {
         $event = $this->find($request, $may, $event);
         abort_unless($may->manages($request->user()), 403);
-        $waiting->fine($event);
+        try {
+            $waiting->fine($event, $this->mark($request));
+        } catch (Unread) {
+            return redirect($event->url())->with('status', __('calendar::make.unread'));
+        }
 
         return redirect($event->url())->with('status', __('calendar::make.is_fine'));
     }
@@ -137,6 +146,14 @@ final class HostController
             'Content-Type' => str_ends_with($event->picture, '.webp') ? 'image/webp' : 'image/png', 'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, max-age=31536000, immutable', // a new picture has a new address
         ]);
+    }
+
+    /** Which event was on their screen, see Waiting::mark() */
+    private function mark(Request $request): ?string
+    {
+        $mark = $request->input('mark');
+
+        return is_string($mark) ? $mark : null;
     }
 
     private function find(Request $request, May $may, string $id): Event

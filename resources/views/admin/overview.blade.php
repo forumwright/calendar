@@ -20,14 +20,14 @@
             <section class="cala-card" aria-labelledby="cala-waiting"><h3 class="cala-head" id="cala-waiting">Waiting for your yes</h3>
                 @foreach ($waiting as $w)<div class="cala-row is-waiting" wire:key="w-{{ $w->id }}"><span class="cala-pic">{{ $art->of($w, $categories) }}</span>
                     <div class="cala-say"><p><b><bdi>{{ $w->title }}</bdi></b></p><p class="cala-mu cala-sm">@if ($w->user)From <bdi>{{ $w->user->display_name }}</bdi>, a member for {{ $w->user->created_at?->diffForHumans(null, true) }} · @endif{{ $when($w) }}</p></div>
-                    <div class="cala-acts"><a class="cala-btn" href="{{ $w->url() }}">Look at it</a><button type="button" class="cala-btn is-main" wire:click="putUp({{ $w->id }})" wire:loading.attr="disabled">Put it up</button></div></div>@endforeach
+                    <div class="cala-acts"><a class="cala-btn is-main" href="{{ $w->url() }}">Look at it</a></div></div>@endforeach
             </section>
         @endif
         @if ($changed->isNotEmpty())
             <section class="cala-card" aria-labelledby="cala-changed"><h3 class="cala-head" id="cala-changed">Changed since your yes</h3>
                 @foreach ($changed as $w)<div class="cala-row is-waiting" wire:key="y-{{ $w->id }}"><span class="cala-pic">{{ $art->of($w, $categories) }}</span>
                     <div class="cala-say"><p><b><bdi>{{ $w->title }}</bdi></b></p><p class="cala-mu cala-sm"><bdi>{{ $w->changer?->display_name ?? 'Somebody' }}</bdi> changed {{ \Forumwright\Calendar\Making\Waiting::says($w) }} · {{ $w->changed_at->diffForHumans() }}</p></div>
-                    <div class="cala-acts"><a class="cala-btn" href="{{ $w->url() }}">Look at it</a><button type="button" class="cala-btn is-main" wire:click="fine({{ $w->id }})" wire:loading.attr="disabled">It’s fine</button></div></div>@endforeach
+                    <div class="cala-acts"><a class="cala-btn is-main" href="{{ $w->url() }}">Look at it</a></div></div>@endforeach
             </section>
         @endif
         <section class="cala-card" aria-labelledby="cala-cats"><div class="cala-head"><h3 id="cala-cats">Categories</h3>@if ($mayChange)<button type="button" class="cala-btn" wire:click="edit(0)">{{ Icons::svg('plus', 17) }}Category</button>@endif</div>

@@ -1,0 +1,8 @@
+{{-- What people read on other dates, and this page doesn't show: for the team, whose yes is for all of them. $away: a link opens beside the form, or it would be lost. --}}
+<section class="fw-card cal-else" aria-labelledby="cal-else"><h2 class="cal-h3" id="cal-else"><x-fw::icon name="calendar:repeat" size="19" />{{ __('calendar::make.elsewhere') }}</h2>
+    <ul>@foreach ($elsewhere as [$x, $on, $what])<li><a href="{{ $x->url() }}" @if ($away ?? false) target="_blank" @endif>{{ $on ? __('calendar::make.following', ['day' => $words->long($x->first)]) : $words->long($x->first) }}</a>
+        @if (in_array('title', $what, true))<b dir="auto">{{ $x->title() }}</b>@endif
+        @if (in_array('when', $what, true))<span><x-fw::icon name="clock" size="17" /><span>@if ($x->when->rule){{ $words->rule($x->when->rule, $x->day) }} · @endif{{ $x->isLong() || $x->last > $x->first ? $words->when($x) : $words->time($x) }}@if ($x->moved) · {{ $words->movedFrom($x) }}@endif</span></span>@endif
+        @if (in_array('place', $what, true))<span><x-fw::icon name="pin" size="17" /><span>@if ($x->get('place') !== null)<bdi>{{ $x->get('place') }}</bdi>@if ($x->get('place_hidden') && $x->get('area') !== null) <small>{{ __('calendar::make.area_seen', ['area' => $x->get('area')]) }}</small>@endif @else{{ __('calendar::messages.'.($x->isOnline() ? 'online' : 'place_later')) }}@endif</span></span>@endif
+        @if (in_array('link', $what, true))<span><x-fw::icon name="video" size="17" /><a href="{{ $x->get('link') }}" target="_blank" rel="noopener noreferrer nofollow">{{ $x->get('link') }}</a></span>@endif
+        @if (in_array('why', $what, true))<span><x-fw::icon name="calendar:ban" size="17" /><bdi>{{ $x->why() }}</bdi></span>@endif</li>@endforeach</ul></section>

@@ -107,28 +107,6 @@ final class Overview extends Page
         $this->redirect(route('calendar.index'));
     }
 
-    // ---- what waits ---------------------------------------------------------------------------------------------------------------------
-
-    public function putUp(int $id, Waiting $waiting): void
-    {
-        $me = self::who();
-        abort_unless($me !== null && app(May::class)->manages($me), 403);
-        $event = Waiting::all()->with('group')->find($id);
-        if ($event !== null) { // otherwise somebody else was faster
-            Notification::make()->title($event->title)->body($waiting->publish($event, $me))->success()->send();
-        }
-    }
-
-    public function fine(int $id, Waiting $waiting): void
-    {
-        abort_unless(app(May::class)->manages(self::who()), 403);
-        $event = Waiting::changed()->find($id);
-        if ($event !== null) {
-            $waiting->fine($event);
-            Notification::make()->title($event->title)->body('It stays as it is.')->success()->send();
-        }
-    }
-
     // ---- categories -----------------------------------------------------------------------------------------------------------------------
 
     public function edit(int $id): void

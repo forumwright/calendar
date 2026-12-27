@@ -11,6 +11,7 @@ use Forumwright\Calendar\Look\Art;
 use Forumwright\Calendar\Look\Categories;
 use Forumwright\Calendar\Look\Road;
 use Forumwright\Calendar\Look\Spot;
+use Forumwright\Calendar\Making\Waiting;
 use Forumwright\Calendar\May;
 use Forumwright\Calendar\Occurrence;
 use Forumwright\Calendar\Reader;
@@ -50,12 +51,15 @@ final class EventController
         $me = $this->reader->user;
         $talk = $event->draft ? null : $this->saying->of($o, $me);
         $mayChange = $this->may->change($event, $me);
+        $manages = $this->may->manages($me);
+        [$looks, $since] = [$event->asked_at !== null && $manages, $event->changed_at !== null && $manages];
 
         return view('calendar::event', [
             'event' => $event, 'o' => $o, 'next' => count($next) > 1 || ($next !== [] && $next[0]->day !== $o->day) ? $next : [],
             'talk' => $talk, 'mayOpen' => $mayChange && $event->post_id === null && ! $event->draft && $event->canceled_at === null && $me !== null && $this->discussion->can($me, $event->group),
             'held' => $mayChange && $talk === null && $event->post_id !== null && Post::query()->whereKey($event->post_id)->whereNotNull('hidden_at')->whereNotNull('held_at')->exists(),
-            'mayChange' => $mayChange, 'mayPublish' => $event->draft && $this->may->add($me, $event->group), 'freely' => $me !== null && $this->may->freely($me, $event->group), 'looks' => $event->asked_at !== null && $this->may->manages($me), 'since' => $event->changed_at !== null && $this->may->manages($me),
+            'mayChange' => $mayChange, 'mayPublish' => $event->draft && $this->may->add($me, $event->group), 'freely' => $me !== null && $this->may->freely($me, $event->group), 'looks' => $looks, 'since' => $since,
+            'elsewhere' => $looks || $since ? Waiting::elsewhere($o, $zone) : [], 'mark' => $mayChange ? Waiting::mark($event) : null,
             'runs' => $this->seen->runs($event, $this->reader->user), 'clocks' => $this->clocks($o),
             'card' => $this->cards->of($o, $this->reader->user, true, is_string($error) ? $error : null), 'said' => $this->crowd->said($next, $this->reader->user),
             'reader' => $this->reader, 'words' => $this->words, 'categories' => $categories, 'art' => $art,

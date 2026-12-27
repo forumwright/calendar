@@ -28,7 +28,6 @@ use Forumwright\Models\User;
 use Forumwright\Settings\Settings;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Livewire\Attributes\Locked;
@@ -52,6 +51,10 @@ final class Form extends Component
 
     #[Locked]
     public ?string $date = null;
+
+    /** What it was when the form was opened, see Waiting::mark() */
+    #[Locked]
+    public ?string $mark = null;
 
     public string $title = '';
 
@@ -114,6 +117,7 @@ final class Form extends Component
         if ($event !== null) {
             abort_unless($may->change($this->found(), $this->me()), 404);
             $this->fill0($this->at());
+            $this->mark = Waiting::mark($this->found());
 
             return;
         }
@@ -276,7 +280,7 @@ final class Form extends Component
         if ($at->event->draft && ! $draft && ! $may->add($this->me(), $this->group())) { // as with the button on its page
             throw ValidationException::withMessages(['title' => __('calendar::make.may_not_publish')]);
         }
-        $this->change($planning, $at, $when, $draft);
+        $this->change($planning, $may, $at, $when, $draft);
     }
 
     public function back(): void
@@ -303,9 +307,9 @@ final class Form extends Component
         $this->redirect($event->url());
     }
 
-    private function change(Planning $planning, Occurrence $at, When $when, bool $draft): void
+    private function change(Planning $planning, May $may, Occurrence $at, When $when, bool $draft): void
     {
-        $event = $at->event;
+        [$event, $waiting] = [$at->event, app(Waiting::class)];
         $scope = $this->repeats() ? (Scope::tryFrom($this->scope) ?? Scope::One) : Scope::All;
         $own = $this->own();
         $all = $scope === Scope::All;
@@ -320,10 +324,14 @@ final class Form extends Component
         $picture = $this->upload instanceof TemporaryUploadedFile ? Pictures::store($this->upload, 'upload') : ($this->picture ? $old : null);
         $day = $this->day($at);
         $private = $event->group_id !== $this->group()?->id && $this->group()?->isPrivate();
-        $was = $event->draft ? null : Waiting::reads($event);
         $publishes = $event->draft && ! $draft; // a draft first gets its changes, and then goes the way of the button on its page
+        $yes = $publishes && $may->freely($this->me(), $this->group());
         try {
-            $lost = DB::transaction(function () use ($planning, $event, $at, $scope, $when, $own, $all, $picture, $private): int { // all of it, or nothing
+            [$lost, $mark] = $waiting->changing($event, $this->me(), $this->mark, function (Event $now) use ($planning, $event, $at, $scope, $when, $own, $all, $picture, $private, $yes): array { // all of it, or nothing
+                // It's been put up since they pressed the button. Or somebody else changed what they're about to say yes to
+                if ($now->draft !== $event->draft || ($yes && $now->asked_at !== null && $this->mark !== Waiting::mark($now))) {
+                    throw new Unread;
+                }
                 $signing = app(Signing::class);
                 $signing->rules($event, $this->signupRules());
                 $changed = ! $this->repeats() || $this->changesDates($at, $when)
@@ -333,7 +341,7 @@ final class Form extends Component
                     $signing->only($event->refresh());
                 }
 
-                return $changed->lost ?? 0;
+                return [$changed->lost ?? 0, $yes ? Waiting::mark($event->fresh() ?? $event) : null];
             });
         } catch (Full $e) {
             $this->asking = false;
@@ -351,11 +359,12 @@ final class Form extends Component
         if ($old !== null && $old !== $picture) {
             Pictures::drop($old);
         }
-        $event->refresh();
-        if ($was !== null) {
-            app(Waiting::class)->look($event, $was, $this->me());
+        try {
+            $said = $publishes ? $waiting->publish($event, $this->me(), $mark) : __($event->draft ? 'calendar::make.saved' : 'calendar::make.changed');
+        } catch (Unread) { // in the moment since: what they changed is saved, and it still waits
+            $said = __('calendar::make.unread');
         }
-        $status = ($publishes ? app(Waiting::class)->publish($event, $this->me()) : __($event->draft ? 'calendar::make.saved' : 'calendar::make.changed')).($lost > 0 ? ' '.trans_choice('calendar::going.lost', $lost, ['count' => $lost]) : '');
+        $status = $said.($lost > 0 ? ' '.trans_choice('calendar::going.lost', $lost, ['count' => $lost]) : '');
         session()->flash('status', trim($status.' '.($publishes ? '' : $this->talkAbout($event))));
         $this->redirect($event->url($day));
     }
@@ -654,6 +663,7 @@ final class Form extends Component
             'people' => $this->people(), 'run' => User::query()->whereKey($this->hosts)->get()->sortBy(fn (User $u) => array_search($u->id, $this->hosts, true)),
             'draft' => $this->event !== null && $this->found()->draft, 'mayPublish' => $this->event === null || $may->add($this->me(), $now), 'freely' => $may->freely($this->me(), $now), 'old' => $this->event === null ? null : $this->at(), 'uploads' => $this->me()->can('upload.create'),
             'post' => $this->event === null ? null : $this->found()->post_id, 'mayTalk' => app(Discussion::class)->can($this->me(), $now), 'tags' => $this->talk && $now === null ? $this->tagNames() : [],
+            'elsewhere' => $this->event !== null && ($this->found()->asked_at ?? $this->found()->changed_at) !== null && $may->manages($this->me()) ? Waiting::elsewhere($this->at(), $reader->zone) : [],
             'dates' => $when?->rule === null ? [] : $this->first($when, 6), 'editor' => self::editor(),
             'signupGroups' => $this->signup && $this->signupFor === 'group' && $this->for === 'all' ? $this->signupGroups($this->me()) : new Collection, 'going' => $this->asking ? app(Crowd::class)->numbers([$this->at()])[Crowd::key($this->at())]->going : 0,
         ]);

@@ -83,6 +83,8 @@ return [
     'ago' => ['today' => 'today', 'yesterday' => 'yesterday', 'on' => 'on :day'],
     'canceled_short' => 'The hosts canceled this one',
     'moved' => 'moved',
+    'other_title' => 'other title', // in a list of dates: this one is called something else, or is somewhere else
+    'other_place' => 'other place',
     'moved_from' => 'moved from :day',
     'moved_help' => 'This date was moved. It would have been on :day.',
     'moved_time' => 'This date has another time. It would have been :time.',

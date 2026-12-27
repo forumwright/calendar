@@ -116,6 +116,21 @@ final readonly class Occurrence
         return $this->own->title ?? $this->time->title ?? $this->event->title;
     }
 
+    /**
+     * What people read here, and not on that other date of the same event.
+     *
+     * @return list<string> some of when, title, place, link and why
+     */
+    public function unlike(self $other): array
+    {
+        $place = fn (self $o): array => [$o->get('place'), $o->get('area'), $o->isOnline()];
+
+        return array_keys(array_filter([
+            'when' => ! $this->when->sameAs($other->when), 'title' => $this->title() !== $other->title(), 'place' => $place($this) !== $place($other),
+            'link' => $this->get('link') !== null && $this->get('link') !== $other->get('link'), 'why' => $this->why() !== null && $this->why() !== $other->why(),
+        ]));
+    }
+
     /** What stands in the times for this date, or for this date alone. */
     public function get(string $what): mixed
     {

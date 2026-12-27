@@ -214,6 +214,12 @@ final class Words
         return $large || $this->reader->own ? $said : $said.' ('.Reader::city($this->reader->zone).')';
     }
 
+    /** The same without its day, under a line that has it. */
+    public function time(Occurrence $o): string
+    {
+        return $o->isWhole() ? __('calendar::messages.all_day') : $this->span((int) $o->from, (int) $o->to).($this->reader->own ? '' : ' ('.Reader::city($this->reader->zone).')');
+    }
+
     /**
      * "Mon, Dec 21, 9 AM to Tue, Jan 5, 5 PM", each a day and a minute of it. "To midnight" is 12 AM of the day after, not of the last one.
      *

@@ -13,6 +13,7 @@
 @endphp
 <form class="cal-make" wire:submit="save" novalidate>
     <div class="cal-make-in">
+        @includeWhen($elsewhere !== [], 'calendar::parts.elsewhere', ['away' => true])
         <section class="fw-card cal-form"><h2 class="cal-h3">{{ __('calendar::make.head_what') }}</h2>
             <x-fw::field :label="__('calendar::make.title')" name="title"><x-fw::input id="cal-f-title" wire:model.live.debounce.400ms="title" maxlength="120" required autocomplete="off" /></x-fw::field>
             <x-fw::field :label="__('calendar::make.line')" name="line" :help="__('calendar::make.line_help')"><x-fw::input id="cal-f-line" wire:model.blur="line" maxlength="200" autocomplete="off" /></x-fw::field>

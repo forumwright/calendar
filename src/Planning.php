@@ -240,14 +240,14 @@ final class Planning
     /**
      * What it is, and who runs it: the same for all of its dates.
      *
-     * @param  array<string, mixed>  $about  the event's own columns
+     * @param  array<string, mixed>|(Closure(Event): array<string, mixed>)  $about  the event's own columns, or what says them once nobody else can change it
      * @param  list<int>|null  $hosts
      */
-    public function describe(Event $event, array $about, ?array $hosts = null): void
+    public function describe(Event $event, array|Closure $about, ?array $hosts = null): void
     {
         $this->locked($event, function (Event $event) use ($about, $hosts): void {
             $was = $event->draft;
-            $event->fill($about);
+            $event->fill($about instanceof Closure ? $about($event) : $about);
             if ($was && ! $event->draft) {
                 News::note($event->id, News::FRESH, $event->times->first()->first_on, $event->times->last()->last_on, $event->user_id);
             }

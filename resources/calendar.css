@@ -287,9 +287,13 @@
 .cal-body .fw-prose p + p { margin-block-start: 12px; }
 .cal-dates { padding: 20px 24px; border-radius: 16px; }
 .cal-dates ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-block-start: 14px; }
-.cal-dates li a { display: grid; justify-items: center; gap: 7px; padding: 12px 4px 9px; border: 1.5px solid var(--fw-line); border-radius: 16px; color: var(--fw-muted); }
+.cal-dates li a { display: grid; justify-items: center; align-content: start; block-size: 100%; text-align: center; gap: 7px; padding: 12px 4px 9px; border: 1.5px solid var(--fw-line); border-radius: 16px; color: var(--fw-muted); }
 .cal-dates li a:hover { border-color: var(--edge); color: var(--fw-text); }
 .cal-dates [aria-current] { border-color: var(--fw-accent); background: var(--fw-accent-soft); } .cal-dates small { font-size: 13px; font-weight: 600; }
+
+.cal-else { padding: 18px 24px; border-radius: 16px; } .cal-else > ul { display: grid; grid-template-columns: minmax(0, 1fr); margin-block-start: 6px; } .cal-else li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 11px; overflow-wrap: anywhere; } .cal-else li + li { border-block-start: 1px solid var(--fw-line); }
+.cal-else li > span { display: flex; gap: 9px; } .cal-else li > span > :last-child { min-inline-size: 0; } .cal-else small { display: block; font-size: 13.5px; color: var(--fw-muted); } .cal-else li svg { flex: none; margin-block-start: 3px; color: var(--fw-muted); }
+.calendar .cal-else li > a { justify-self: start; font-weight: 600; color: var(--fw-text); } .calendar .cal-else li > a:hover { color: var(--fw-accent); } .calendar .cal-else li > span > a { color: var(--fw-accent); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Making one. */
 .cal-h1 { font-size: 32px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
@@ -415,7 +419,7 @@
   .cal-pile { order: -1; flex: 1 1 100%; padding-block: 8px; margin: 0; } .cal-pile span { inline-size: 118px; block-size: 82px; border-radius: 13px; } .cal-pile span:nth-child(2) { inline-size: 146px; block-size: 102px; margin-inline: -22px; } .cal-hero.is-empty h1 { font-size: 30px; } .cal-hero.is-empty p { font-size: 16.5px; }
   .cal-event { margin-inline: -16px; border-radius: 0; border-inline: 0; } .cal-cover { block-size: 252px; } .cal-cover-in { inset-inline: 16px; inset-block-end: 16px; gap: 14px; align-items: center; } .cal-cover h1 { font-size: 25px; } .cal-cover .cal-tile { inline-size: 58px; } .cal-cover .cal-tile b { font-size: 26px; } .cal-kinds { margin-block-end: 6px !important; gap: 6px; } .cal-kind, .cal-cover .cal-live { font-size: 12.5px; padding: 2px 9px; }
   .cal-facts > div { padding: 13px 16px !important; } .cal-facts > div + div { border-inline-start: 0; border-block-start: 1px solid var(--fw-line); } .cal-on, .cal-bad.is-wide, .cal-moved { padding: 13px 16px !important; }
-  .cal-body, .cal-dates { padding: 17px 16px; } .cal-lead { font-size: 18.5px; }
+  .cal-body, .cal-dates, .cal-else { padding: 17px 16px; } .cal-lead { font-size: 18.5px; }
   .cal-dates ul { grid-template-columns: repeat(5, 74px); overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
 }
 /* ---- its discussion: what people say, their pictures, and the event on top of it ---- */
