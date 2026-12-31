@@ -52,7 +52,8 @@
         </dl>
     </article>
     @includeWhen($elsewhere !== [], 'calendar::parts.elsewhere')
-    @includeWhen($mayChange, 'calendar::parts.hosts')
+    @includeWhen($since, 'calendar::parts.since', ['done' => false])
+    @includeWhen($mayChange && ! $looks, 'calendar::parts.hosts')
     @if ($clocks && ! $off)
         <div class="cal-clocks"><x-fw::icon name="clock" size="22" /><p><b>{{ __('calendar::messages.'.($clocks['early'] ? 'earlier' : 'later'), ['is' => $clocks['is'] === 0 ? __('calendar::messages.midnight') : $words->clock($clocks['is']), 'was' => $clocks['was'] === 0 ? __('calendar::messages.midnight') : $words->clock($clocks['was'])]) }}</b>
             {{ __('calendar::messages.clocks_'.$clocks['who'], ['here' => \Forumwright\Calendar\Reader::city($reader->zone), 'there' => \Forumwright\Calendar\Reader::city((string) $o->when->zone), 'time' => $words->clock((int) $o->when->from)]) }}</p></div>
@@ -73,6 +74,9 @@
     @includeWhen($talk !== null, 'calendar::talk.said')
     </div>@endif
     @if ($signup)</div>@else @includeWhen($own, 'calendar::feed.own') @endif
+    {{-- Whoever decides about it comes to the buttons after they've read it. --}}
+    @includeWhen($since, 'calendar::parts.since', ['done' => true])
+    @includeWhen($looks, 'calendar::parts.hosts')
     <p class="cal-said" role="status" data-cal-aloud></p>
     {{ $art->all() }}
 </div>

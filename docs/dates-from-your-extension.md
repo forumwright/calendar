@@ -39,13 +39,13 @@ final class LiveLessons implements Source
 
 `Entry::at()` is from one moment to another. `Entry::days('Homework is due', $url, '2027-03-18')` is a whole day, or several with `days: 2`.
 
-**You decide who sees what.** `$reader` is null for a guest. The calendar keeps nothing of your answer for the next reader.
+**You decide who sees what.** `$reader` is null for a guest. The calendar keeps nothing of a member's answer for the next reader. Its block on a homepage is drawn for many people at once, so it always asks as a guest, and keeps that drawing for a minute.
 
 **`yours: true`** puts a date under "I'm going", and it can be "Next for you". Only say so when it's in this reader's own plans.
 
 **`canceled: true`** crosses it out.
 
-**How often you're asked:** two or three times for a page. Make a fixed number of queries, however many dates there are. The calendar takes the first 500.
+**How often you're asked:** two or three times for a page of the calendar, and for the block about once a minute, for the next 60 days. Make a fixed number of queries, however many dates there are. The calendar takes the first 500.
 
 **When yours fails,** the calendar is there without your dates, and the log has your extension's name. When an answer takes more than two seconds, you aren't asked again for five minutes.
 

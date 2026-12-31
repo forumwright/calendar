@@ -4,6 +4,7 @@ namespace Forumwright\Calendar\Bring;
 
 use Forumwright\Calendar\Category;
 use Forumwright\Calendar\Event;
+use Forumwright\Calendar\OnPage;
 use Forumwright\Calendar\Planning;
 use Illuminate\Support\Facades\DB;
 
@@ -73,6 +74,7 @@ final class Bringing
         return DB::transaction(function () use ($file): int {
             $n = Event::query()->where('file_id', $file)->toBase()->delete();
             DB::table('forumwright_calendar_files')->where('id', $file)->delete();
+            OnPage::changed();
 
             return $n;
         });

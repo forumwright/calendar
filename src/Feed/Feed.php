@@ -41,7 +41,7 @@ final class Feed
         }
         $reader = new Reader($user, $this->settings);
         $mine = $user !== null && $what === 'mine';
-        $events = $this->seen->events($user)->where('draft', false)
+        $events = $this->seen->events($user, $mine)->where('draft', false)
             ->when($mine, fn (Builder $q) => $q->whereIn('id', $this->crowd->plans($user)))
             ->when($category !== null, fn (Builder $q) => $q->where('category_id', $category));
         $out = [];
@@ -70,8 +70,8 @@ final class Feed
 
     /**
      * On a page somebody a community hasn't let in stops at its door. This address works without signing in, so it has to ask itself:
-     * for members who are suspended, who still wait for approval, or in a closed community haven't confirmed their email address. (Before
-     * the opening day it's shut for everybody, by core.)
+     * for members who are suspended, who still wait for approval, or in a closed community haven't confirmed their email address. Before
+     * the opening day it's only for the owner, and for those they let in early.
      */
     private function lets(?User $user): bool
     {

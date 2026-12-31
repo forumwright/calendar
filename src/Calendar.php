@@ -23,7 +23,7 @@ final class Calendar
     private const APART = 2;
 
     /** What a page full of dates needs of an event. Its text can be long, and isn't loaded. */
-    private const ENOUGH = ['id', 'title', 'line', 'art', 'picture', 'draft', 'category_id', 'group_id', 'user_id', 'needs_host_at', 'canceled_at', 'canceled_by', 'canceled_why', 'next_at', 'next_until', 'signup', 'places', 'closes', 'signup_for', 'signup_group_id', 'updated_at', 'came'];
+    public const ENOUGH = ['id', 'title', 'line', 'art', 'picture', 'draft', 'category_id', 'group_id', 'user_id', 'needs_host_at', 'canceled_at', 'canceled_by', 'canceled_why', 'next_at', 'next_until', 'signup', 'places', 'closes', 'signup_for', 'signup_group_id', 'updated_at', 'came'];
 
     /**
      * @param  Builder<Event>  $events

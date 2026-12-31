@@ -81,16 +81,20 @@ final class Telling
     }
 
     /**
-     * Who hears about a new event: this is the one place that decides it. Whoever asked to, and the members of its group. Should
-     * Forumwright tell them about the event's discussion one day, they can be left out here.
+     * Who hears about a new event: this is the one place that decides it. Whoever asked to, and the members of its group, but nobody who
+     * has muted that group. Should Forumwright tell them about the event's discussion one day, they can be left out here.
      */
     public static function hearOfNew(int $event): Builder
     {
         $group = DB::table('forumwright_calendar_events as e')->join('groups as g', 'g.id', '=', 'e.group_id')->where('e.id', $event)->first(['g.id', 'g.visibility']);
         $asked = DB::table('forumwright_calendar_members')->where('new_events', true)->select('user_id');
-        $members = DB::table('group_members')->where('group_id', $group->id ?? 0)->where('state', 'active')->select('user_id');
+        if ($group === null) {
+            return $asked;
+        }
+        $muted = DB::table('member_mutes')->where('kind', 'group')->where('value', (string) $group->id)->select('user_id');
+        $members = DB::table('group_members')->where('group_id', $group->id)->where('state', 'active')->whereNotIn('user_id', $muted)->select('user_id');
 
-        return $group === null ? $asked : ($group->visibility === 'private' ? $members : $asked->union($members));
+        return $group->visibility === 'private' ? $members : $asked->whereNotIn('user_id', $muted)->union($members);
     }
 
     /** Whoever comes to one of these dates, waits for a place or may come. $in: only who has a place. */

@@ -142,7 +142,7 @@ final class CalendarController
     {
         $like = '%'.addcslashes($spot->search, '%_\\').'%';
 
-        return $this->seen->events($this->reader->user)
+        return $this->seen->events($this->reader->user, $spot->only === 'mine')
             ->when($spot->only === 'groups', fn (Builder $q) => $q->whereNotNull('group_id'))
             ->when($spot->only === 'mine' && $this->reader->user !== null, fn (Builder $q) => $q->whereIn('id', $this->crowd->plans($this->reader->user)))
             ->when($spot->off !== [], fn (Builder $q) => $q->where(fn (Builder $q) => $q->whereNull('category_id')->orWhereNotIn('category_id', $spot->off)))

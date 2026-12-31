@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2
+
+- On a community that's closed to visitors, or not open yet, the calendar has its look and its buttons work. Its style and scripts didn't come, for members either.
+- Before your opening day, those you've let in early can follow the calendar from their phone, too.
+- A block for the page builder: what's coming up, as cards or as a list. Show everything, some categories, or one group. Everybody sees only what they'd see on the calendar, in their own time.
+- Your team's yes to a suggestion stands below what it's for. “It's fine” does, too, when somebody changed an event since.
+- The list of categories names the extension that brings dates of its own, such as Bookings.
+- On a phone, the note about events that wait for your team's yes keeps its distance from the blue band. Its lower edge was covered.
+- A group you've muted leaves your calendar, as it leaves your feed, and you don't hear about its new events anymore. What you're going to there stays, and so do its reminders and changes.
+
 ## 0.1.1
 
 - What your team says yes to is what it has read.

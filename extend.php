@@ -12,6 +12,7 @@ use Forumwright\Calendar\Making\Pictures;
 use Forumwright\Calendar\Making\Quick;
 use Forumwright\Calendar\May;
 use Forumwright\Calendar\MembersData;
+use Forumwright\Calendar\OnPage;
 use Forumwright\Calendar\Pages\InGroup;
 use Forumwright\Calendar\Seen;
 use Forumwright\Calendar\Start;
@@ -25,6 +26,7 @@ use Forumwright\Calendar\Telling\Kinds\Reminder;
 use Forumwright\Calendar\Telling\Telling;
 use Forumwright\Calendar\Upcoming;
 use Forumwright\Extend\Admin;
+use Forumwright\Extend\Block;
 use Forumwright\Extend\Group as GroupTab;
 use Forumwright\Extend\Livewire;
 use Forumwright\Extend\Locales;
@@ -41,11 +43,16 @@ use Forumwright\Models\User;
 use Forumwright\Settings\Settings as SiteSettings;
 use Illuminate\Console\Scheduling\Schedule as Scheduler;
 
+$open = require __DIR__.'/resources/lang/en/door.php';
+
 return [
     new Start,
 
+    // These two have no session, so the door of a closed community can't know who asks, members neither. In the files there's nothing about anybody, and the feed
+    // asks the door itself. The feed for everybody (calendar.feed.open) isn't here: it's closed with the community.
     (new Routes('web'))->file(__DIR__.'/routes.php')
-        ->openWhenClosed('calendar.feed', 'The calendar program of a member asks for what they see here. Whoever has their secret address, and nobody else.'),
+        ->openWhenClosed('calendar.file', $open['files'], beforeOpening: true)
+        ->openWhenClosed('calendar.feed', $open['feed'], beforeOpening: true),
 
     (new View)->namespace('calendar', __DIR__.'/resources/views')->icons('calendar', [
         'repeat' => 'M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1',
@@ -53,6 +60,7 @@ return [
         'follow' => 'M4 10h16M8 3v4M16 3v4M6 5h12a2 2 0 0 1 2 2v4M4 7v11a2 2 0 0 0 2 2h5M15 21v-2.500a2.500 2.500 0 0 0-2.500-2.500M20 21v-2.500a7.500 7.500 0 0 0-7.500-7.500',
         'hourglass' => 'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',
     ])
+        ->slot('layout.head', fn () => OnPage::clock())
         ->slot('discussion.card.badges', fn (array $about) => app(Around::class)->chip($about['post']))
         ->slot('thread.top', fn (array $about) => app(Around::class)->top($about['post']))
         ->slot('settings.notifications.top', 'calendar::telling.settings')
@@ -67,6 +75,8 @@ return [
         ->component('forumwright-calendar-people', Box::class),
 
     (new Admin)->page(Overview::class)->page(BringIn::class)->page(Setup::class),
+
+    (new Block)->add(OnPage::class),
 
     (new Permission)
         ->add(May::ADD, 'Add events to the calendar', 'For everybody to see, right away. Whoever runs a group can always add events for that group.', section: 'Their own content')

@@ -7,7 +7,7 @@ return [
         'changed' => ['Changes to events', 'It’s moved, canceled, or back on. Or its hosts wrote to everybody who’s going.'],
         'place' => ['A place for you', 'You moved up from the waiting list, or the hosts took you off the list.'],
         'asked' => ['Invitations to events', 'A host put you on the list and wants to know whether you come.'],
-        'new' => ['New events', 'In your groups, and everywhere once you ask for it on the calendar.'],
+        'new' => ['New events', 'In your groups, unless you’ve muted them, and everywhere once you ask for it on the calendar.'],
         'hosts' => ['Events you run', 'Somebody signed up, can’t come, or says thank you. And what the team says to an event you suggested.'],
     ],
 
@@ -31,7 +31,7 @@ return [
 
     // New events
     'hear' => 'Tell me about new events',
-    'hear_help' => 'In the bell. Your groups’ events are there without this, too.',
+    'hear_help' => 'In the bell. Your groups’ events are there without this, too, unless you’ve muted the group.',
     'hear_on' => 'You’ll hear about new events in the bell. Press it again to stop.',
     'hear_off' => 'You won’t hear about new events anymore.',
 

@@ -454,6 +454,7 @@ final class Planning
     {
         $event = Event::query()->with(['times', 'dates'])->findOrFail($event->id);
         $this->upcoming->refresh($event, true);
+        OnPage::changed();
 
         return $event->refresh();
     }

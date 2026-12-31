@@ -36,7 +36,7 @@ final class Dates extends BaseExtender
     {
         $app->afterResolving(Sources::class, function (Sources $all) use ($extension): void {
             foreach ($this->sources as [$name, $label, $color, $art, $source]) {
-                $all->add($extension->id.'.'.$name, $label, $color, $art, $source, $extension->id);
+                $all->add($extension->id.'.'.$name, $label, $color, $art, $source, $extension->name);
             }
         });
     }

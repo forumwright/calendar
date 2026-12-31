@@ -2,8 +2,11 @@
 // page's head and runs while the browser is still reading the page, so nobody sees one time turn into another, no line moves, and a screen reader
 // only ever finds the last words. A place whose name this browser doesn't know keeps what the page said, which names it.
 (() => {
+  if (window.calendarTimes) return; // two blocks on one page
   const root = document.documentElement, mine = Intl.DateTimeFormat().resolvedOptions().timeZone, formats = {};
-  const say = (at, options) => (formats[JSON.stringify(options)] ??= new Intl.DateTimeFormat(root.lang || undefined, options)).format(at * 1000).replace(/\u202f/g, ' ').replace(/^(\d+):00( [AP]M)$/, '$1$2');
+  let picked; // the clock a member picked, which OnPage::clock() puts in the head. Everybody else reads their device's
+  const theirs = () => (picked ??= document.querySelector('meta[name="calendar-zone"]')?.content ?? '') || undefined;
+  const say = (at, options) => (formats[JSON.stringify(options)] ??= new Intl.DateTimeFormat(root.lang || undefined, { ...options, timeZone: options.timeZone ?? theirs() })).format(at * 1000).replace(/\u202f/g, ' ').replace(/^(\d+):00( [AP]M)$/, '$1$2');
   const clock = { hour: 'numeric', minute: '2-digit' }, short = { weekday: 'short', month: 'short', day: 'numeric' }, long = { weekday: 'long', month: 'long', day: 'numeric' }, date = { ...short, year: 'numeric' };
   const same = (at, zone, what = { ...short, ...clock }) => say(at, { ...what, timeZone: zone }) === say(at, what); // there and here
   const pair = text => text.split(',').map(Number), tied = s => s.replace(/ /g, '\u00a0'); // no date or time breaks apart in a large line
@@ -17,12 +20,15 @@
     return text.replace(':from', () => tie(a)).replace(':to', () => tie(b));
   }
 
+  // "Today", "Tomorrow", or nothing
+  const near = (at, words, now = Date.now() / 1000) => words && JSON.parse(words)[[0, 1].find(n => say(now + n * 86400, date) === say(at, date))];
+
   const ways = {
     // Where one event stands. Below it stays the time where the event is, when that's another one.
-    calWhen(el, { calWhen, calZone, calThere, calSpan, calIn }) {
+    calWhen(el, { calWhen, calZone, calThere, calSpan, calIn, calNear }) {
       const [from, to] = pair(calWhen), time = el.querySelector('time'), there = el.querySelector('small'), said = span(calSpan, from, to);
       if (!same(from, calZone)) {
-        const large = isLong(from, to) ? span(calSpan, from, to, undefined, tied) : tied(say(from, long)) + (time ? '' : ' · ' + tied(said));
+        const large = isLong(from, to) ? span(calSpan, from, to, undefined, tied) : tied(near(from, calNear) ?? say(from, long)) + (time ? '' : ' · ' + tied(said));
         if (there) {
           const at = calIn.replace(':when', () => span(calSpan, from, to, calThere)) + (isLong(from, to) || same(from, calThere, short) ? '' : ', ' + say(from, { ...short, timeZone: calThere }));
           there.hidden = same(from, calThere); there.textContent = at;
@@ -48,7 +54,7 @@
     },
     calNext(el, { calNext, calNear }) {
       const [at, now] = pair(calNext);
-      el.textContent = `${JSON.parse(calNear)[[0, 1].find(n => say(now + n * 86400, date) === say(at, date))] ?? say(at, { weekday: 'long' })}, ${say(at, clock)}`;
+      el.textContent = `${near(at, calNear, now) ?? say(at, { weekday: 'long' })}, ${say(at, clock)}`;
     },
     calYours(el, { calYours, calZone, calSay, calSpan, calBrief, calTip }) { // beside ours: "8 to 9:30 PM for you"
       const [from, to] = pair(calYours);

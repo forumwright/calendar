@@ -2,7 +2,7 @@
 
 <p align="center"><strong>What your community is up to, and who's coming.</strong><br>Events for everybody or for one group. Each person sees them in their own time.</p>
 
-<p align="center"><a href="https://forumwright.com">Forumwright</a> · <a href="https://community.forumwright.com">Our community</a> · <a href="CHANGELOG.md">What changed</a> · <a href="https://community.forumwright.com/t/support">Help</a></p>
+<p align="center"><a href="https://forumwright.com">Forumwright</a> · <a href="https://community.forumwright.com">Our community</a> · <a href="CHANGELOG.md">What changed</a> · <a href="https://community.forumwright.com/t/extensions">Help</a></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/forumwright/calendar/main/.github/pictures/month-dark.webp"><img src="https://raw.githubusercontent.com/forumwright/calendar/main/.github/pictures/month.webp" alt="A month in the calendar: what's on right now and what's next for you on top, and below it every event in the color of its category" width="860"></picture></p>
 
@@ -18,6 +18,7 @@
 - **Reminders that come on time**, in the bell and by email. With Forumwright Pro as a push, too.
 - **People talk before, and show pictures after.** Both are in the event's discussion, and gather on its page.
 - **In people's own calendar.** Apple, Google and Outlook can follow along, and a moved event moves there too.
+- **On your homepage.** A block for the page builder shows what's coming up, as cards or as a list: everything, some categories, or one group.
 - **A picture for every event.** Eight drawings in the color of the category, or one you bring.
 
 ## One event
@@ -31,6 +32,12 @@ When it is, where, who runs it, and whether there's still a place. The link to a
 The sentence never decides alone. When it isn't sure whether 7 is in the morning or in the evening, or whether 5/6 is in May or in June, it asks with two buttons. It reads English for now. In other languages you pick the day and the time below it.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/forumwright/calendar/main/.github/pictures/make-dark.webp"><img src="https://raw.githubusercontent.com/forumwright/calendar/main/.github/pictures/make.webp" alt="A new event: the sentence “Pizza night Friday 7 PM, every other week”, and below it what it understood: the day, the time and how often" width="860"></picture></p>
+
+## On your homepage
+
+In the page builder, add **Calendar** and pick what it shows: everything, some categories, or one group. As cards or as a list, and more than once on a page if you like. Everybody sees only what they'd see on the calendar, in their own time.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/forumwright/calendar/main/.github/pictures/home-dark.webp"><img src="https://raw.githubusercontent.com/forumwright/calendar/main/.github/pictures/home.webp" alt="A homepage with the calendar on it twice: three events as cards with their drawings, one of them happening now, and below them the next three lessons as a list" width="860"></picture></p>
 
 ## On the phone, in the dark
 
@@ -91,7 +98,7 @@ Pictures people bring for their events are in `storage/app/private/calendar`, an
 
 A repeating event is one rule, not a row for each date, so "every Tuesday, forever" takes no more room than one evening. A month with fifty events asks the database as often as a month with one. The scheduled task looks once a minute whether somebody has to hear something. It can be stopped at any moment and goes on where it was.
 
-Tested on MariaDB, MySQL and PostgreSQL.
+Tested on MariaDB, MySQL, PostgreSQL and SQLite.
 
 ## Your own dates on it
 
@@ -99,7 +106,7 @@ Do you write an extension that has dates of its own, such as lessons, matches or
 
 ## Bugs and ideas
 
-Tell us in our community: [bugs](https://community.forumwright.com/t/bugs), [ideas](https://community.forumwright.com/t/feature-requests), [help](https://community.forumwright.com/t/support).
+Tell us in our community: [bugs](https://community.forumwright.com/t/bugs), [ideas](https://community.forumwright.com/t/feature-requests), [help](https://community.forumwright.com/t/extensions).
 
 ## License
 

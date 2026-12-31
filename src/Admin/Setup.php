@@ -7,6 +7,7 @@ use Filament\Pages\Page;
 use Forumwright\Admin\Hero;
 use Forumwright\Admin\Pages\Roles;
 use Forumwright\Calendar\Look\Mailed;
+use Forumwright\Calendar\OnPage;
 use Forumwright\Calendar\Reader;
 use Forumwright\Settings\Settings;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -51,6 +52,7 @@ final class Setup extends Page
         $settings->set('forumwright-calendar.menu', (bool) $this->set['menu']);
         $settings->set('forumwright-calendar.guests', (bool) $this->set['guests']);
         app(Mailed::class)->sweep(); // without guests, no picture is for everybody
+        OnPage::changed();
         if (in_array($this->set['people'], ['members', 'going', 'hosts'], true)) {
             $settings->set('forumwright-calendar.people', $this->set['people']);
         }

@@ -11,7 +11,7 @@
     "homepage": "https://forumwright.com",
     "support": {
         "issues": "https://community.forumwright.com/t/bugs",
-        "forum": "https://community.forumwright.com/",
+        "forum": "https://community.forumwright.com/t/extensions",
         "source": "https://github.com/forumwright/calendar"
     },
     "autoload": {
@@ -29,8 +29,8 @@
                 "Going, Maybe or Can’t go, with a limit, guests, and a waiting list that moves up by itself",
                 "Events that repeat. A single date can be moved or canceled, and what’s canceled can come back",
                 "Events for one group, with a tab of their own there",
-                "Reminders in the bell and by email, and a discussion for each event",
-                "Apple, Google and Outlook calendars can follow along",
+                "Reminders by bell and email, a discussion for each event, and Apple, Google and Outlook can follow along",
+                "A block for your homepage: what’s coming up, as cards or as a list",
                 "Four permissions: add events, suggest them, change everybody’s, and set up the calendar"
             ],
             "data": [
